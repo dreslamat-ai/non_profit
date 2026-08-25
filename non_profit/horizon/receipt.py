@@ -1,5 +1,5 @@
-"""أدوات إيصال التبرع بهوية Horizon — QR تحقق بسيط يحمل مرجع الإيصال
-والمبلغ والتاريخ (نص مقروء لأي قارئ QR، لا رابط يعتمد على خدمة خارجية)."""
+"""أدوات إيصال التبرع بهوية Horizon — QR تحقق بسيط بمحتوى لاتيني عمدًا:
+pyqrcode يقع في ترميز العربي (latin-1)، والقيمة مرجعية تُقرأ بأي قارئ."""
 import base64
 import io
 
@@ -8,7 +8,7 @@ import pyqrcode
 
 def donation_receipt_qr(donation) -> str:
 	"""data-uri PNG لـQR الإيصال — تستدعى من نموذج الطباعة (jinja hooks)."""
-	data = "إيصال تبرع | %s | المبلغ: %s | التاريخ: %s" % (
+	data = "HORIZON DONATION|%s|AMOUNT:%s|DATE:%s" % (
 		donation.get("name"), donation.get("amount"), donation.get("date"))
 	qr = pyqrcode.create(data)
 	buf = io.BytesIO()

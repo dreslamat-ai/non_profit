@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تبرع الآن — {{ company }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Cairo,sans-serif;background:#F7F8F6;color:#221f1f;min-height:100vh}
+.top{background:#1D2D44;color:#fff;padding:26px 20px;text-align:center}
+.top img{height:44px;background:#fff;border-radius:10px;padding:4px 10px;margin-bottom:10px}
+.top h1{font-size:24px;font-weight:900}
+.top p{opacity:.8;font-size:13.5px;margin-top:6px}
+.wrap{max-width:520px;margin:-18px auto 40px;padding:0 16px}
+.card{background:#fff;border:1px solid #E3E5E0;border-radius:16px;padding:20px;box-shadow:0 2px 8px rgba(29,45,68,.07);margin-bottom:14px}
+.camp{border:1.5px solid #E3E5E0;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.15s}
+.camp.sel{border-color:#1D2D44;box-shadow:0 0 0 3px rgba(29,45,68,.1)}
+.camp .nm{font-weight:800;color:#1D2D44;font-size:14.5px}
+.camp .bar{height:7px;background:#E9EDF3;border-radius:99px;margin-top:8px;overflow:hidden}
+.camp .bar i{display:block;height:100%;background:#5083BC;border-radius:99px}
+.camp .meta{font-size:11.5px;color:#5F6875;font-weight:700;margin-top:5px;display:flex;justify-content:space-between}
+label{font-size:13px;font-weight:800;color:#1D2D44;display:block;margin:12px 0 5px}
+input{width:100%;border:1.5px solid #dfe4ec;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14.5px}
+input:focus{outline:none;border-color:#1D2D44}
+.amounts{display:flex;gap:8px;margin-top:6px}
+.amounts button{flex:1;border:1.5px solid #dfe4ec;background:#fff;border-radius:10px;padding:10px 0;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;color:#1D2D44}
+.amounts button.sel{background:#1D2D44;color:#fff;border-color:#1D2D44}
+.cta{width:100%;margin-top:18px;background:#2E9E63;color:#fff;border:none;border-radius:12px;padding:14px;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer}
+.cta[disabled]{opacity:.6}
+.msg{display:none;margin-top:12px;padding:12px 15px;border-radius:12px;font-weight:700;font-size:13.5px}
+.msg.show{display:block}.msg.good{background:#EAF6EF;color:#1F7A4D}.msg.bad{background:#FDF3F0;color:#B04A3F}
+.hp{position:absolute;left:-9999px;opacity:0}
+.note{text-align:center;font-size:12px;color:#5F6875;font-weight:600;margin-top:14px;line-height:1.9}
+</style></head>
+<body>
+<div class="top">
+  {% if logo %}<img src="{{ logo }}" alt="">{% endif %}
+  <h1>تبرع الآن 🌿</h1>
+  <p>{{ company }} — «مَثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ»</p>
+</div>
+<div class="wrap">
+  {% if campaigns %}
+  <div class="card">
+    <label style="margin-top:0">اختر حملة (اختياري)</label>
+    {% for c in campaigns %}
+    <div class="camp" data-name="{{ c.name }}">
+      <div class="nm">{{ c.name }}</div>
+      {% if c.goal_amount %}
+      {% set pct = ((c.collected / c.goal_amount) * 100) | round | int if c.goal_amount else 0 %}
+      <div class="bar"><i style="width:{{ [pct, 100] | min }}%"></i></div>
+      <div class="meta"><span>تم جمع {{ "{:,.0f}".format(c.collected) }}</span><span>الهدف {{ "{:,.0f}".format(c.goal_amount) }}</span></div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="card">
+    <form id="f">
+      <label>الاسم الكريم</label><input id="nm" required maxlength="140" placeholder="اسمك الثلاثي">
+      <label>البريد الإلكتروني</label><input id="em" type="email" required maxlength="140" dir="ltr" style="text-align:left" placeholder="name@email.com">
+      <label>الجوال (اختياري)</label><input id="ph" type="tel" maxlength="30" dir="ltr" style="text-align:left" placeholder="05xxxxxxxx">
+      <label>مبلغ التبرع</label>
+      <div class="amounts">
+        <button type="button" data-v="50">٥٠</button>
+        <button type="button" data-v="100">١٠٠</button>
+        <button type="button" data-v="500">٥٠٠</button>
+        <button type="button" data-v="1000">١٠٠٠</button>
+      </div>
+      <input id="am" type="number" min="1" required placeholder="أو اكتب مبلغًا آخر" style="margin-top:8px">
+      <input id="hp" class="hp" name="website" tabindex="-1" autocomplete="off">
+      <button class="cta" id="go" type="submit">سجّل تبرعك</button>
+      <div class="msg" id="m"></div>
+    </form>
+    <div class="note">بعد التسجيل هيتواصل معك فريق الجمعية لإتمام التحويل —<br>وجزاكم الله خيرًا على نيتكم الطيبة 🤲</div>
+  </div>
+</div>
+<script>
+let camp = "";
+document.querySelectorAll(".camp").forEach(c => c.addEventListener("click", () => {
+  const was = c.classList.contains("sel");
+  document.querySelectorAll(".camp").forEach(x => x.classList.remove("sel"));
+  if (!was) { c.classList.add("sel"); camp = c.dataset.name; } else camp = "";
+}));
+document.querySelectorAll(".amounts button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".amounts button").forEach(x => x.classList.remove("sel"));
+  b.classList.add("sel");
+  document.getElementById("am").value = b.dataset.v;
+}));
+document.getElementById("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const go = document.getElementById("go"), m = document.getElementById("m");
+  go.disabled = true;
+  try {
+    const r = await fetch("/api/method/non_profit.horizon.public_donate.submit_donation", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        donor_name: document.getElementById("nm").value.trim(),
+        email: document.getElementById("em").value.trim(),
+        phone: document.getElementById("ph").value.trim(),
+        amount: Number(document.getElementById("am").value),
+        donation_campaign: camp,
+        website: document.getElementById("hp").value,
+      }),
+    });
+    const j = await r.json();
+    if (!r.ok) throw (j._server_messages ? JSON.parse(JSON.parse(j._server_messages)[0]).message : "تعذر التسجيل");
+    m.className = "msg show good";
+    m.textContent = "جزاكم الله خيرًا 🤲 اتسجل تبرعك وهيتواصل معك الفريق لإتمامه.";
+    document.getElementById("f").reset();
+    document.querySelectorAll(".sel").forEach(x => x.classList.remove("sel"));
+    camp = "";
+  } catch (err) {
+    m.className = "msg show bad";
+    m.textContent = String(err).replace(/<[^>]+>/g, "").slice(0, 160);
+  }
+  go.disabled = false;
+});
+</script>
+</body></html>

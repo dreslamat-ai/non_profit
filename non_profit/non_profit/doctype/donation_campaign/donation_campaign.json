@@ -1,0 +1,41 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:campaign_name",
+ "creation": "2026-08-26 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "campaign_name",
+  "disabled",
+  "column_break_1",
+  "goal_amount",
+  "start_date",
+  "end_date",
+  "section_desc",
+  "description"
+ ],
+ "fields": [
+  {"fieldname": "campaign_name", "fieldtype": "Data", "in_list_view": 1, "label": "Campaign Name", "reqd": 1, "unique": 1},
+  {"fieldname": "disabled", "fieldtype": "Check", "label": "Disabled", "default": "0"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "goal_amount", "fieldtype": "Currency", "in_list_view": 1, "label": "Goal Amount"},
+  {"fieldname": "start_date", "fieldtype": "Date", "label": "Start Date"},
+  {"fieldname": "end_date", "fieldtype": "Date", "label": "End Date"},
+  {"fieldname": "section_desc", "fieldtype": "Section Break"},
+  {"fieldname": "description", "fieldtype": "Small Text", "label": "Description"}
+ ],
+ "links": [{"link_doctype": "Donation", "link_fieldname": "donation_campaign"}],
+ "modified": "2026-08-26 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Non Profit",
+ "name": "Donation Campaign",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1},
+  {"create": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "Accounts User", "share": 1, "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -214,18 +214,9 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Tax Exemption Certification (India)",
+   "label": "Donation Campaign",
    "link_count": 0,
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Tax Exemption 80G Certificate",
-   "link_count": 0,
-   "link_to": "Tax Exemption 80G Certificate",
+   "link_to": "Donation Campaign",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"

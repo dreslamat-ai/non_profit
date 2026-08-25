@@ -203,3 +203,6 @@ standard_portal_menu_items = [
 	{"title": _("Certification"), "route": "/certification",
 	 "reference_doctype": "Certification Application", "role": "Non Profit Portal User"},
 ]
+
+# دوال متاحة داخل نماذج الطباعة (إيصال التبرع بهوية Horizon)
+jinja = {"methods": ["non_profit.horizon.receipt.donation_receipt_qr"]}

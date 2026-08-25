@@ -1,1 +1,2 @@
 non_profit.patches.rename_non_profit_fields
+non_profit.patches.horizon.create_donation_receipt

@@ -73,11 +73,11 @@ def submit_donation(donor_name: str, email: str, amount: float,
 
 @frappe.whitelist(allow_guest=True)
 def active_campaigns():
-	"""الحملات النشطة بمتحصَّلها الفعلي — لصفحة التبرع العامة."""
+	"""الحملات النشطة بمتحصَّلها الفعلي (المدفوع فقط) — لصفحة التبرع العامة."""
 	rows = frappe.get_all("Donation Campaign", filters={"disabled": 0},
 	                      fields=["name", "goal_amount", "description"])
 	for r in rows:
 		r["collected"] = frappe.db.sql(
-			"SELECT COALESCE(SUM(amount),0) FROM `tabDonation` WHERE donation_campaign=%s",
+			"SELECT COALESCE(SUM(amount),0) FROM `tabDonation` WHERE donation_campaign=%s AND paid=1",
 			r["name"])[0][0]
 	return rows

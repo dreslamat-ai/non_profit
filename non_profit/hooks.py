@@ -206,3 +206,12 @@ standard_portal_menu_items = [
 
 # دوال متاحة داخل نماذج الطباعة (إيصال التبرع بهوية Horizon)
 jinja = {"methods": ["non_profit.horizon.receipt.donation_receipt_qr"]}
+
+# إرسال إيصال التبرع للمتبرع فور تأكيد السداد — التبرعات تُدار مسودات
+# (paid يتعلم بلا اعتماد) فالربط على الحفظ بحالتيه لا الاعتماد وحده
+doc_events = {
+	"Donation": {
+		"on_update": "non_profit.horizon.receipt_email.on_donation_change",
+		"on_update_after_submit": "non_profit.horizon.receipt_email.on_donation_change",
+	}
+}

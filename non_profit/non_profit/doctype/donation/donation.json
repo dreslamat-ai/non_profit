@@ -20,6 +20,7 @@
   "mode_of_payment",
   "column_break_12",
   "payment_id",
+  "receipt_emailed_on",
   "amended_from"
  ],
  "fields": [
@@ -117,6 +118,13 @@
    "fieldname": "payment_id",
    "fieldtype": "Data",
    "label": "Payment ID"
+  },
+  {
+   "fieldname": "receipt_emailed_on",
+   "fieldtype": "Datetime",
+   "label": "Receipt Emailed On",
+   "read_only": 1,
+   "no_copy": 1
   },
   {
    "fieldname": "column_break_12",

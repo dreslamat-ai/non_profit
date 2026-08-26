@@ -8,6 +8,30 @@ frappe.ui.form.on('Donation', {
 				frm.events.make_payment_entry(frm);
 			});
 		}
+		// الإيصال بيتبعت تلقائيًا مرة واحدة عند تعليم «مدفوع» —
+		// الزر ده للإعادة اليدوية فقط
+		if (!frm.is_new() && frm.doc.paid) {
+			const label = frm.doc.receipt_emailed_on
+				? __('إعادة إرسال الإيصال بالبريد')
+				: __('إرسال الإيصال بالبريد');
+			frm.add_custom_button(label, function() {
+				frappe.call({
+					method: 'non_profit.horizon.receipt_email.resend_receipt',
+					args: { donation: frm.doc.name },
+					freeze: true,
+					freeze_message: __('جارٍ الإرسال...'),
+					callback: function(r) {
+						if (r.message && r.message.email) {
+							frappe.show_alert({
+								message: __('اتبعت الإيصال إلى {0}', [r.message.email]),
+								indicator: 'green'
+							});
+							frm.reload_doc();
+						}
+					}
+				});
+			});
+		}
 	},
 
 	make_payment_entry: function(frm) {
